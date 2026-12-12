@@ -3,10 +3,12 @@ CC      = x86_64-elf-gcc
 LD      = x86_64-elf-ld
 OBJCOPY = x86_64-elf-objcopy
 PREFIX  ?= $(HOME)/.local/eclib
+ECLIB_INCLUDE ?= ../../ECLib/include
+ECLIB_LIB     ?= ../../ECLib/lib
 
 CFLAGS  = -ffreestanding -fno-pie -fno-stack-protector -mno-red-zone \
-          -Wall -Wextra -O2 -I$(PREFIX)/include
-LDFLAGS = -nostdlib -T linker.ld -L$(PREFIX)/lib
+          -Wall -Wextra -O2 -I$(ECLIB_INCLUDE)
+LDFLAGS = -nostdlib -T linker.ld -L$(ECLIB_LIB)
 LDLIBS  = -leclib
 
 TARGET = kbd.bin

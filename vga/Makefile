@@ -5,6 +5,8 @@ OBJCOPY = x86_64-elf-objcopy
 
 TARGET  = drivers.bin
 OBJS    = eightvga.o
+ECLIB_INCLUDE ?= ../../ECLib/include
+ECLIB_LIB     ?= ../../ECLib/lib
 
 # Freestanding flags tailored for low-level OS development
 CFLAGS  = -ffreestanding \
@@ -15,13 +17,13 @@ CFLAGS  = -ffreestanding \
         -Wextra \
         -O2 \
         -Iinclude \
-        -I$(HOME)/.local/include \
+        -I$(ECLIB_INCLUDE) \
         -g
 
 # Linker flags and libraries
 LDFLAGS = -nostdlib \
           -T linker.ld \
-          -L$(HOME)/.local/lib
+          -L$(ECLIB_LIB)
 LDLIBS  = -leclib
 
 .PHONY: all clean

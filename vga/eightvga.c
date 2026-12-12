@@ -6,13 +6,13 @@
 #include <stdint.h>
 #include <slfd.h>
 #include <syscall.h>
+#include <eclib/service_protocol.h>
 
 /* Service identifier for the VGA display */
-#define SERVICE_VGA_DISPLAY 2
 
 /* VGA memory is mapped into an allowed userspace virtual address. */
 #define VGA_PHYSICAL_BASE   0xB8000
-#define VGA_VIRTUAL_BASE    0x8B8000
+#define VGA_VIRTUAL_BASE    0xB80000
 #define VGA_BUFFER          ((volatile uint16_t*)VGA_VIRTUAL_BASE)
 #define VGA_WIDTH           80
 #define VGA_HEIGHT          25

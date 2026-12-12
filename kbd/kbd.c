@@ -16,6 +16,7 @@
  */
 #include <stdint.h>
 #include <slfd.h>
+#include <eclib/service_protocol.h>
 
 #define KBD_DATA_PORT   0x60
 #define KBD_STATUS_PORT 0x64
@@ -139,6 +140,9 @@ static void kbd_main(void) {
     ipc_message_t msg;
 
     i8042_init();
+    uint32_t service_id = SERVICE_KEYBOARD_INPUT;
+    ipc_send_msg(MSG_SERVICE_READY, 0, INIT_SERVICE_THREAD_ID,
+                 sizeof(service_id), &service_id);
 
     for (;;) {
         if (ipc_receive_msg(&msg, -1) != 0)
@@ -148,7 +152,7 @@ static void kbd_main(void) {
 
         int c = next_key();
         uint8_t ch = (uint8_t)c;
-        ipc_send_msg(MSG_CONSOLE_INPUT, 0, msg.source, 1, &ch);
+        ipc_send_msg(MSG_CONSOLE_INPUT, msg.sequence, msg.source, 1, &ch);
     }
 }
 
