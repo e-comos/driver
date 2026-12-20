@@ -25,7 +25,7 @@
 #define ATA_STACK_SIZE 0x4000U
 
 static uint8_t ata_stack[ATA_STACK_SIZE]
-    __attribute__((aligned(16), section(".data")));
+	__attribute__((aligned(16), section(".data")));
 static uint32_t ata_capacity_sectors;
 
 static inline uint8_t ata_inb(uint16_t port) {
@@ -188,7 +188,7 @@ static int ata_read_sectors(uint32_t lba, uint32_t count, uint8_t* payload) {
 }
 
 static int ata_write_sectors(uint32_t lba, uint32_t count,
-                             const uint8_t* payload) {
+								const uint8_t* payload) {
 	int result = ata_validate_capacity(lba, count, ata_capacity_sectors);
 	if (result != ATA_RESULT_OK)
 		return result;
@@ -215,7 +215,7 @@ static int ata_write_sectors(uint32_t lba, uint32_t count,
 }
 
 static void ata_send_reply(const ipc_message_t* request, int32_t result,
-                           const uint8_t* payload, uint32_t payload_size) {
+							const uint8_t* payload, uint32_t payload_size) {
 	uint8_t reply[ATA_REPLY_HEADER_SIZE + ATA_MAX_SECTORS * ATA_SECTOR_SIZE];
 
 	*((int32_t*)reply) = result;
@@ -230,7 +230,7 @@ static void ata_send_reply(const ipc_message_t* request, int32_t result,
 }
 
 static void ata_send_info_reply(const ipc_message_t* request, int32_t result,
-                                uint32_t sector_count) {
+								uint32_t sector_count) {
 	ata_info_reply_t reply = {
 	    .result = result,
 	    .sector_count = result == ATA_RESULT_OK ? sector_count : 0};
