@@ -1,0 +1,28 @@
+BasedOnStyle: LLVM
+Language: Cpp
+
+# 1TBS braces
+BreakBeforeBraces: Attach
+AllowShortBlocksOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortFunctionsOnASingleLine: None
+AllowShortLoopsOnASingleLine: false
+
+# Tab indentation, width 4
+UseTab: ForIndentation
+TabWidth: 4
+IndentWidth: 4
+ContinuationIndentWidth: 4
+
+# Spacing rules
+SpaceBeforeParens: ControlStatements
+SpaceAfterCStyleCast: false
+PointerAlignment: Left
+ReferenceAlignment: Left
+
+# Kernel-friendly
+ColumnLimit: 0
+SortIncludes: false
+IndentCaseLabels: false
+IndentPPDirectives: None
+MaxEmptyLinesToKeep: 1
